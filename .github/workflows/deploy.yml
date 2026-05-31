@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 env:
-  VERCEL_ORG_ID: team_mundoyasmincaroline
-  VERCEL_PROJECT_ID: agencia-portal-matrix
+  VERCEL_ORG_ID: team_Pb1QpLz6PXc23kkWRQbcXPeX
+  VERCEL_PROJECT_ID: prj_LUgdodTpyD0Kcr7j05Ugf1py1Em9
 
 jobs:
   deploy:
