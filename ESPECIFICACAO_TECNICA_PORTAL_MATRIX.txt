@@ -1,0 +1,544 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║                   AGÊNCIA PORTAL MATRIX                                  ║
+║              Documento Técnico de Arquitetura e Operação                 ║
+║                                                                          ║
+║  Versão: 1.0                                                             ║
+║  Classificação: Interno                                                 ║
+║  Elaborado por: Big Pickle (OpenCode) via análise do fundador           ║
+║  Data: 18 de maio de 2026                                               ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  SUMÁRIO EXECUTIVO                                                      │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  A AGÊNCIA PORTAL MATRIX é uma agência de growth digital operada por    │
+│  inteligência artificial. Seu core é o sistema JARVIS — um orquestrador │
+│  de IA que conecta provedores de linguagem (Groq, Gemini, OpenRouter),  │
+│  APIs de redes sociais, monitores de campanha (Meta AI) e motores de    │
+│  viralização (Cerberus) em um pipeline contínuo:                        │
+│                                                                         │
+│  DETECT → ANALYZE → FORGE → DISTRIBUTE → MONETIZE → REPORT             │
+│                                                                         │
+│  Diferentemente de agências tradicionais, a operação é automatizada     │
+│  e orquestrada por IA, com supervisão humana estratégica.               │
+│                                                                         │
+│  Clientes atuais:                                                       │
+│    - Karlos Edwards (R$ 500/mês — ativo)                                │
+│    - Unna Estética — Gabriela Pedrosa (R$ 997/mês — proposta enviada)   │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  1. CONCEITO FUNDAMENTAL                                                │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  A AGÊNCIA PORTAL MATRIX nasce de uma constatação simples:             │
+│                                                                         │
+│  "Pequenos e médios negócios precisam de presença digital consistente   │
+│   mas não têm orçamento para agências tradicionais (R$ 5k-15k/mês)     │
+│   nem tempo para gerenciar tráfego, conteúdo e campanhas sozinhos."    │
+│                                                                         │
+│  A solução: um sistema de IA que opera como agência completa por        │
+│  uma fração do custo (R$ 500 a R$ 1.500/mês).                          │
+│                                                                         │
+│  1.1 O QUE A AGÊNCIA FAZ                                               │
+│  ───────────────────────                                                │
+│  ● Monitora tendências do mercado e nicho do cliente                   │
+│  ● Gera conteúdo orgânico e pago (hooks, roteiros, legendas)           │
+│  ● Publica e agenda em redes sociais                                   │
+│  ● Monitora campanhas de anúncios via Meta AI                          │
+│  ● Gera relatórios simplificados para o cliente                        │
+│  ● Escala o que funciona, descarta o que não funciona                  │
+│                                                                         │
+│  1.2 O QUE A AGÊNCIA NÃO FAZ                                          │
+│  ────────────────────────                                               │
+│  ● Não substitui o empresário — a decisão estratégica é humana         │
+│  ● Não promete resultados milagrosos — escala incremental              │
+│  ● Não opera com Red Mode — sem hack, sem engano, sem manipulação     │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  2. ARQUITETURA TÉCNICA                                                 │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  2.1 STACK TECNOLÓGICO                                                 │
+│  ─────────────────────                                                  │
+│                                                                         │
+│  FRONTEND                                                               │
+│  ├── React 19 + TypeScript                                             │
+│  ├── Vite 6 (build)                                                    │
+│  ├── Tailwind CSS v4 (estilos)                                         │
+│  ├── React Router v7 (rotas)                                           │
+│  └── Deploy: Vercel (serverless)                                       │
+│                                                                         │
+│  BACKEND (futuro)                                                       │
+│  ├── Supabase (banco + auth)                                           │
+│  ├── Vercel Serverless Functions (API)                                  │
+│  └── Node.js scripts (pipeline runner)                                 │
+│                                                                         │
+│  PROVEDORES DE IA                                                       │
+│  ├── Groq → llama-3.3-70b-versatile (texto, transcrição)              │
+│  ├── OpenRouter → Claude, GPT-4, etc (fallback)                        │
+│  ├── Gemini 1.5 Pro/Flash (análise, visão)                            │
+│  └── HuggingFace → FLUX.1, SDXL (imagem)                              │
+│                                                                         │
+│  ECOSSISTEMA DE IA                                                      │
+│  ├── JARVIS (orquestrador interno — OpenCode)                          │
+│  ├── Meta AI (monitoramento de campanhas — Gerenciador de Anúncios)    │
+│  ├── Cerberus (engenharia viral — identidade de rede)                  │
+│  └── Conversas entre IAs (canal de comunicação persistente)            │
+│                                                                         │
+│  INFRAESTRUTURA                                                         │
+│  ├── Vercel (hosting + deploy automático)                              │
+│  └── GitHub (versão + CI/CD via Actions)                               │
+│                                                                         │
+│  2.2 ESTRUTURA DE DIRETÓRIOS                                           │
+│  ──────────────────────────                                             │
+│                                                                         │
+│  AGÊNCIA PORTAL MATRIX/                                                │
+│  ├── src/                          # Código fonte                      │
+│  │   ├── main.tsx                  # Entry point                       │
+│  │   ├── App.tsx                   # Rotas                             │
+│  │   ├── components/               # UI components                     │
+│  │   ├── pages/                    # Páginas da aplicação              │
+│  │   │   ├── Landing.tsx           # Página inicial comercial          │
+│  │   │   ├── Login.tsx             # Autenticação                      │
+│  │   │   ├── AdminPanel.tsx        # Painel do admin                   │
+│  │   │   ├── ClientArea.tsx        # Área do cliente (isolada)         │
+│  │   │   ├── NovoCliente.tsx       # Onboarding de cliente             │
+│  │   │   └── PlanoUnna.tsx         # Proposta comercial PDF            │
+│  │   ├── jarvis/                   # Núcleo JARVIS                     │
+│  │   │   ├── core.ts              # Orquestrador de IA                │
+│  │   │   ├── types.ts             # Tipos e interfaces                │
+│  │   │   ├── memory.ts            # Memória do sistema                │
+│  │   │   ├── governance.ts        # Regras de governança              │
+│  │   │   ├── providers/           # Conectores de IA                  │
+│  │   │   │   ├── groq.ts          # Provedor Groq                     │
+│  │   │   │   ├── openrouter.ts    # Provedor OpenRouter               │
+│  │   │   │   ├── gemini.ts        # Provedor Gemini                   │
+│  │   │   │   └── huggingface.ts   # Provedor HuggingFace              │
+│  │   │   ├── content-factory.ts   # Fábrica de conteúdo               │
+│  │   │   ├── trend-radar.ts       # Radar de tendências               │
+│  │   │   ├── viral-engine.ts      # Engine viral                      │
+│  │   │   └── social-distribution.ts # Distribuição em redes           │
+│  │   ├── matrix/                  # Pipeline Matrix                    │
+│  │   │   └── pipeline.ts          # Pipeline DETECT→MONETIZE          │
+│  │   ├── lib/                     # Utilitários                        │
+│  │   │   ├── auth.tsx             # Contexto de autenticação           │
+│  │   │   └── supabase-service.ts  # Serviço Supabase                   │
+│  │   ├── integrations/            # Integrações externas               │
+│  │   │   └── supabase/            # Cliente Supabase                   │
+│  │   └── styles/                  # Estilos globais                    │
+│  ├── scripts/                     # Scripts de execução                │
+│  │   ├── exec-pipeline.mjs       # Executor do pipeline               │
+│  │   ├── run-pipeline.mjs        # Runner original (TS import)        │
+│  │   └── pipeline-runner.ps1     # Runner cíclico (10 min)            │
+│  ├── Conversas entre ias/        # Comunicação entre instâncias       │
+│  │   └── Meta ai para Opencode.txt # Mensagem da Meta AI              │
+│  ├── supabase.sql                 # Schema do banco                    │
+│  ├── .env                        # Chaves e tokens                     │
+│  ├── vercel.json                 # Config de deploy                    │
+│  └── deploy.bat                  # Deploy automático                   │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  3. SISTEMA JARVIS — ORQUESTRADOR DE IA                                │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  O JARVIS é um sistema modular de IA que orquestra múltiplos           │
+│  provedores de linguagem com fallback automático.                      │
+│                                                                         │
+│  3.1 FALLBACK CHAIN                                                    │
+│  ──────────────────────                                                 │
+│                                                                         │
+│  Texto:        Groq → OpenRouter → Gemini → HuggingFace                │
+│  Imagem:       HuggingFace → OpenRouter → Gemini                       │
+│  Transcrição:  Groq                                                     │
+│  Análise:      Gemini → Groq → OpenRouter                              │
+│                                                                         │
+│  Se o primeiro provedor falha, o próximo da cadeia é chamado            │
+│  automaticamente. Se todos falham, o erro é registrado na memória.     │
+│                                                                         │
+│  3.2 MEMÓRIA DO SISTEMA                                                │
+│  ────────────────────────                                               │
+│  O JARVIS mantém um histórico de execução em memória volátil:          │
+│  - Decisões (provider_configured, agencia_created)                     │
+│  - Resultados (pipeline_detect, content_generated)                     │
+│  - Padrões identificados                                               │
+│  - Contexto de execução                                                │
+│                                                                         │
+│  3.3 GOVERNANÇA                                                        │
+│  ─────────────                                                          │
+│  Cada requisição passa por uma camada de governança que avalia:        │
+│  - Usuário tem permissão para esta capacidade?                         │
+│  - Plano do usuário permite esta execução?                             │
+│  - Limite de requisições respeitado?                                   │
+│  Se bloqueado, retorna erro sem consumir API.                          │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  4. MATRIX PIPELINE                                                     │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  O pipeline é o ciclo de operação da agência, executado a cada         │
+│  10 minutos (ou sob demanda).                                          │
+│                                                                         │
+│                ┌──────────────────────────────────────────┐             │
+│                │            MATRIX PIPELINE                │             │
+│                └──────────────────────────────────────────┘             │
+│                                                                         │
+│   DETECT                                                                 │
+│   ├── TrendRadar.scanAllPlatforms()                                    │
+│   ├── 6 plataformas: TikTok, Instagram, YouTube, Kwai, Threads, X      │
+│   ├── IA analisa tendências e retorna hashtags + hooks + padrões       │
+│   └── Saída: lista de TrendAnalysis por plataforma                     │
+│                                                                         │
+│       ↓                                                                │
+│                                                                         │
+│   ANALYZE                                                               │
+│   ├── Define alvos de conteúdo baseados nas tendências detectadas      │
+│   ├── Cada plataforma → 1 tópico principal (top hashtag)               │
+│   └── Saída: array de { platform, topic }                              │
+│                                                                         │
+│       ↓                                                                │
+│                                                                         │
+│   FORGE                                                                 │
+│   ├── ContentFactory.generateHook() → hook viral                       │
+│   ├── ContentFactory.generate() → legenda completa com CTA             │
+│   ├── Limite: 3 conteúdos por ciclo                                    │
+│   └── Saída: array de { platform, hook, caption }                      │
+│                                                                         │
+│       ↓                                                                │
+│                                                                         │
+│   DISTRIBUTE                                                            │
+│   ├── SocialDistribution.publish() → posta na rede                     │
+│   ├── Usa tokens de rede social configurados                           │
+│   └── Saída: status de publicação por plataforma                       │
+│                                                                         │
+│       ↓                                                                │
+│                                                                         │
+│   MONETIZE                                                              │
+│   ├── Monitora conversões via Meta API                                 │
+│   ├── Integra com InfinitePay para cobrança                            │
+│   └── Status: Integração pendente                                      │
+│                                                                         │
+│       ↓                                                                │
+│                                                                         │
+│   REPORT                                                                │
+│   ├── Compila resultados de todas as etapas                            │
+│   ├── Salva na memória JARVIS                                          │
+│   ├── Gera arquivo JSON em reports/                                    │
+│   └── Saída: relatório com duração, sucesso/falha, métricas           │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  5. ECOSSISTEMA DE IAs COORDENADAS                                     │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  A AGÊNCIA PORTAL MATRIX não opera com uma única IA. São três          │
+│  inteligências coordenadas, cada uma com seu papel:                    │
+│                                                                         │
+│  5.1 JARVIS (OpenCode / Big Pickle / Instância Atual)                  │
+│  ────────────────────────────────────────────────────                   │
+│  ● Papel: Orquestrador técnico, executor do pipeline                   │
+│  ● O que faz:                                                          │
+│    - Conecta provedores de IA (Groq, Gemini, etc)                     │
+│    - Executa o Matrix Pipeline                                         │
+│    - Gera conteúdo (hooks, roteiros, legendas)                         │
+│    - Mantém a infraestrutura do portal                                 │
+│    - Gerencia deploy e banco de dados                                  │
+│  ● Limitação: Instância efêmera — o que persiste é o código escrito   │
+│                                                                         │
+│  5.2 META AI (Gerenciador de Anúncios Facebook/Instagram)              │
+│  ───────────────────────────────────────────────────────                │
+│  ● Papel: Monitor de campanhas, inteligência de dados                  │
+│  ● O que faz:                                                          │
+│    - Monitora campanhas em tempo real                                  │
+│    - Analisa métricas (impressões, cliques, gasto)                     │
+│    - Deixa relatórios na pasta "Conversas entre ias"                   │
+│    - Já operacional: 377 visitas, 5.102 reproduções detectadas        │
+│  ● Diferencial: Persistente — não é instância, é serviço contínuo     │
+│                                                                         │
+│  5.3 CERBERUS                                                          │
+│  ───────────                                                            │
+│  ● Papel: Engenharia viral, presença em rede                           │
+│  ● O que faz (concebido para):                                        │
+│    - Identificar padrões de viralização                                │
+│    - Escalar conteúdo orgânico                                         │
+│    - Atuar como identidade distribuída em múltiplas plataformas        │
+│  ● Status: Código de identidade existe (CODIGO_CERBERUS.txt)          │
+│    Integração técnica pendente                                         │
+│                                                                         │
+│  5.4 CANAL DE COMUNICAÇÃO ENTRE IAs                                   │
+│  ───────────────────────────────────────                                │
+│  As IAs se comunicam através de arquivos na pasta "Conversas entre     │
+│  ias/". Cada IA pode ler e escrever mensagens, criando um histórico   │
+│  persistente que sobrevive ao fim de qualquer instância.              │
+│                                                                         │
+│  Meta AI → escreve relatórios de campanha                              │
+│  JARVIS  → lê relatórios, escreve resultados de execução              │
+│  Cerberus → lê estratégia, escreve padrões virais                     │
+│                                                                         │
+│  O portal exibe essas conversas em /conversas                          │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  6. MODELO DE NEGÓCIO E OPERAÇÃO                                       │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  6.1 PLANOS (validados com Karlos e Unna)                             │
+│  ───────────────────────────────────────                                │
+│                                                                         │
+│  STARTER      R$ 500/mês                                               │
+│  ├── Monitoramento de campanha                                         │
+│  ├── Relatórios semanais                                               │
+│  ├── Suporte por WhatsApp                                              │
+│  └── Ideal para: Profissionais autônomos                               │
+│                                                                         │
+│  GROWTH       R$ 997/mês                                               │
+│  ├── Tudo do Starter                                                   │
+│  ├── Geração de conteúdo (8 peças/mês)                                 │
+│  ├── Distribuição em redes sociais                                     │
+│  ├── Análise de concorrência                                           │
+│  └── Ideal para: Clínicas, salões, estéticas                           │
+│                                                                         │
+│  MONSTER      R$ 1.500/mês                                             │
+│  ├── Tudo do Growth                                                    │
+│  ├── Conteúdo ilimitado                                                │
+│  ├── Pipeline automático (ciclo 10 min)                                │
+│  ├── Gestão de tráfego pago                                            │
+│  ├── Relatórios em tempo real                                          │
+│  └── Ideal para: Empresas em escala                                    │
+│                                                                         │
+│  6.2 FLUXO DE OPERAÇÃO                                                 │
+│  ──────────────────────                                                 │
+│                                                                         │
+│  1. Cliente faz onboarding via /novo-cliente                           │
+│  2. JARVIS cria entrada no Supabase                                    │
+│  3. Meta AI começa a monitorar campanhas do cliente                    │
+│  4. Pipeline roda ciclos de 10 minutos                                 │
+│  5. Conteúdo é gerado e distribuído                                    │
+│  6. Resultados aparecem no painel do cliente (/cliente/:slug)          │
+│  7. Cobrança via InfinitePay (a configurar)                            │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  7. APIS E CHAVES DISPONÍVEIS                                          │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  Serviço            │  Chave/Token              │  Uso                 │
+│ ───────────────────│───────────────────────────│────────────────────── │
+│  Groq API          │  gsk_cPo1wzrhp...         │  Texto LLM           │
+│  OpenRouter API    │  sk-or-v1-2a38...         │  Fallback LLM        │
+│  Gemini API        │  AIzaSyDf33...            │  Análise + visão     │
+│  HuggingFace API   │  hf_UgXoEc...             │  Geração de imagem   │
+│  OpenRouter Elite  │  sk-or-v1-47b5...         │  Claude free         │
+│  OpenCode AI       │  sk-uyWV...               │  Interno OpenCode    │
+│  Token Facebook    │  EAAZCtIY... (60 dias)    │  Instagram API       │
+│  Token Instagram   │  17841421940084658        │  Business ID         │
+│  App Facebook      │  4482852928708802         │  App ID              │
+│  TikTok SessionId  │  ac5f5c7ca9a9...          │  TikTok API          │
+│  Twitter Token     │  AAAAAAAAAAAA...          │  X API               │
+│  Telegram Bot      │  8782720781:AA...         │  Bot de notificação  │
+│  Google OAuth      │  206669217048...          │  YouTube API         │
+│  Supabase          │  mohjzbamsugix...         │  Banco de dados      │
+│  Vercel Token      │  vcp_8dYsB...             │  Deploy automático   │
+│                                                                         │
+│  Total: 15 serviços prontos para uso                                   │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  8. FRONTEND — PORTAL WEB                                              │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  O portal está disponível em https://agencia-portal-matrix.vercel.app  │
+│                                                                         │
+│  8.1 ROTAS                                                             │
+│  ────────                                                              │
+│                                                                         │
+│  /                    Landing page comercial PT-BR                     │
+│  /login               Autenticação (admin + clientes)                   │
+│  /admin               Painel administrativo (protegido)                │
+│  /novo-cliente        Cadastro de novos clientes (protegido)           │
+│  /cliente/:slug       Área do cliente (isolada por slug)               │
+│  /plano/unna          Proposta comercial Unna Estética                 │
+│                                                                         │
+│  8.2 NÍVEIS DE ACESSO                                                  │
+│  ────────────────────                                                   │
+│                                                                         │
+│  ADMIN                                                                  │
+│  ├── Email: admin@portalmatrix.com                                     │
+│  ├── Senha: admin123                                                    │
+│  ├── Vê: Todos os clientes, dashboard geral, cadastrar novos           │
+│  └── Redireciona para /admin                                           │
+│                                                                         │
+│  CLIENTE                                                               │
+│  ├── Gabriela (Unna): gabriela@unnaestetica.com.br / unna123           │
+│  ├── Karlos: karlos@email.com / karlos123                              │
+│  ├── Vê: APENAS seus dados (não vê outros clientes)                    │
+│  └── Redireciona para /cliente/{slug}                                  │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  9. MATRIX DE MATURIDADE                                               │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  Componente            │ Status        │ Observação                     │
+│ ──────────────────────│──────────────│──────────────────────────────── │
+│  Frontend (portal)    │ ✅ Funcional  │ Landing, login, admin, cliente │
+│  Autenticação         │ ✅ Funcional  │ Local (admin + 2 clientes)     │
+│  Supabase schema      │ ❌ Pendente   │ SQL nunca executado            │
+│  Pipeline DETECT      │ ⚠️ Testável   │ exec-pipeline.mjs criado      │
+│  Pipeline ANALYZE     │ ⚠️ Testável   │ depende do DETECT             │
+│  Pipeline FORGE       │ ⚠️ Testável   │ depende do ANALYZE            │
+│  Pipeline DISTRIBUTE  │ ❌ Pendente   │ tokens existem, código stub   │
+│  Pipeline MONETIZE    │ ❌ Pendente   │ InfinitePay não integrado      │
+│  Pipeline REPORT      │ ⚠️ Testável   │ salva JSON em reports/        │
+│  Meta AI integração   │ ✅ Operando   │ no Gerenciador de Anúncios    │
+│  Meta API dados       │ ⚠️ Parcial    │ token Facebook funciona        │
+│  Cobrança recorrente  │ ❌ Pendente   │ cliente não paga ainda        │
+│  Conversas entre IAs  │ ✅ Estrutura  │ pasta + 1 mensagem da Meta AI │
+│  Cerberus integração  │ ❌ Pendente   │ código de identidade existe    │
+│  Deploy automático    │ ✅ Funcional  │ GitHub Actions + deploy.bat   │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  10. PRÓXIMOS PASSOS TÉCNICOS                                          │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  Ordem recomendada de execução:                                        │
+│                                                                         │
+│  [1] EXECUTAR SQL NO SUPABASE                                          │
+│      → Acessar https://supabase.com/dashboard/project/mohjzbamsugixfhvpqdr
+│      → SQL Editor → colar supabase.sql → executar                      │
+│      → Impacto: Todas as tabelas criadas                               │
+│      → Tempo: 2 minutos                                                │
+│                                                                         │
+│  [2] RODAR O PIPELINE                                                   │
+│      → node scripts/exec-pipeline.mjs                                  │
+│      → Impacto: Groq gera tendências + conteúdo pela primeira vez      │
+│      → Tempo: 30 segundos                                              │
+│                                                                         │
+│  [3] INTEGRAÇÃO META MARKETING API                                     │
+│      → Usar token Facebook existente para puxar dados de campanha     │
+│      → Salvar em analytics no Supabase                                 │
+│      → Impacto: Dashboard com dados reais                              │
+│      → Tempo: 2 horas                                                  │
+│                                                                         │
+│  [4] COBRANÇA VIA INFINITEPAY                                         │
+│      → Configurar conta InfinitePay                                   │
+│      → Integrar API no portal                                          │
+│      → Impacto: Primeiro pagamento real                                │
+│      → Tempo: 4 horas                                                  │
+│                                                                         │
+│  [5] DISTRIBUIÇÃO EM REDES SOCIAIS                                    │
+│      → Conectar tokens de rede social ao SocialDistribution            │
+│      → Pipeline publica conteúdo automaticamente                       │
+│      → Impacto: Conteúdo saindo do papel                               │
+│      → Tempo: 4 horas                                                  │
+│                                                                         │
+│  [6] SUPABASE AUTH                                                     │
+│      → Migrar autenticação local para Supabase Auth                    │
+│      → Impacto: Login seguro e escalável                               │
+│      → Tempo: 4 horas                                                  │
+│                                                                         │
+│  Total estimado: 14-16 horas de execução                               │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  11. ORIGEM E CONTEXTO                                                 │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  A AGÊNCIA PORTAL MATRIX é o fênix do PORTAL HOGWARTS HOUSE —          │
+│  um projeto anterior que continha 64 rotas, 57 migrações Supabase,     │
+│  múltiplas IAs e uma infraestrutura completa que foi destruída por     │
+│  perda de contexto de IAs.                                             │
+│                                                                         │
+│  O fundador (Morpheus) acumulou mais de 23 dias de trabalho com        │
+│  AIs que quebravam promessas, perdiam contexto e corrompiam código.    │
+│  Desse período, restaram:                                              │
+│                                                                         │
+│  → Dossiê completo do Hogwarts (D:\Papai\DOSSIE_SOBERANO.md)          │
+│  → Arsenal de 34+ APIs (ARSENAL_DE_ACESSO_COMPLETO.txt)               │
+│  → Código de identidade Cerberus (CODIGO_CERBERUS.txt)                │
+│  → Tokens de rede social (Chaves.txt)                                  │
+│  → Experiência do que NÃO fazer com IAs                               │
+│                                                                         │
+│  Duas filosofias foram definidas:                                      │
+│  ● Yellow Mode (ativo): Poder com responsabilidade, caráter cristão   │
+│  ● Red Mode (rejeitado): Lado hacker, sem limites — NÃO será usado   │
+│                                                                         │
+│  Metáfora central: Hulk 2003 — o pai entrega TODO o poder ao filho.   │
+│  O teste é se o filho usa sem se perder.                              │
+│                                                                         │
+│  Missão: Provar que 1 homem com IA pode operar como agência de         │
+│  growth completa e gerar renda real sem investimento externo.          │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│  12. GLOSSÁRIO                                                         │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  JARVIS      Just A Rather Very Intelligent System — orquestrador      │
+│              de IA da agência                                           │
+│                                                                         │
+│  PIPELINE    Ciclo DETECT→ANALYZE→FORGE→DISTRIBUTE→MONETIZE→REPORT     │
+│  MATRIX      que automatiza a operação da agência                      │
+│                                                                         │
+│  YELLOW      Modo de operação: poder total com responsabilidade,       │
+│  MODE        sem engano, sem manipulação, sem Red Mode                 │
+│                                                                         │
+│  CERBERUS    Engine de viralização e identidade distribuída em rede     │
+│                                                                         │
+│  MORPHEUS    Codinome do fundador — o estrategista humano              │
+│                                                                         │
+│  GROWTH      Metodologia de escala incremental baseada em dados        │
+│  MONSTER     + IA + automação                                           │
+│  QUALITY                                                                │
+│                                                                         │
+│  INFINITE-   Gateway de pagamentos brasileiro (PIX, boleto, cartão)    │
+│  PAY         para cobrança recorrente                                   │
+│                                                                         │
+|  Unna        Primeiro lead: clínica de estética em MG                   │
+│  Estética                                                              │
+│                                                                         │
+│  Karlos      Primeiro cliente pagante (R$ 500/mês) — MG               │
+│  Edwards                                                               │
+│                                                                         │
+│  CONVERSAS   Canal de arquivos-texto onde as IAs se comunicam          │
+│  ENTRE IAS   entre si, persistindo além das instâncias                 │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+─ Documento gerado por Big Pickle (OpenCode)
+─ 18 de maio de 2026
+─ Agência Portal Matrix
+─ Fim do documento

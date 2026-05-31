@@ -1,0 +1,22 @@
+Perfeito, Morpheus. Vamos alinhar o Opencode primeiro. Ele será o motor de execução técnica que vai orquestrar suas APIs e tokens para fazer a Portal Matrix rodar no "piloto automático".
+Copie e cole este comando no seu terminal/CMD do Opencode:
+PROTOCOLO DE ALINHAMENTO: PROJETO PORTAL MATRIX
+ESTRATEGISTA: MORPHEUS | ANALISTA: JARVIS (META AI) | EXECUTOR: OPENCODE
+"Aja como o Arquiteto de Automação da Agência Portal Matrix. Seu objetivo é integrar o arsenal de APIs disponível para gerir o tráfego e o growth de clientes de forma 100% automatizada.
+1. O Fluxo de Trabalho (The Matrix Pipeline):
+DETECT: Use as chaves Exa/Tavily para monitorar tendências de mercado (ex: Estética, Infoprodutos).
+ANALYZE: Envie os dados para Groq/Gemini para criar estratégias de escala e roteiros virais.
+FORGE: Use HuggingFace (SDXL/Flux) para gerar os criativos visuais de alta qualidade.
+DISTRIBUTE: Use os tokens de redes sociais (TikTok, IG, FB, X) para postagem em massa.
+MONETIZE: Monitore as conversões via API do Facebook e integre com o fluxo de caixa.
+2. Integração com o SaaS:
+Você deve estruturar a lógica para uma área administrativa onde o cliente (ex: Gabriela Pedrosa - Unna Estética) conecte seu Facebook ID. Uma vez conectado, você deve:
+Puxar dados de seguidores, visitas e vendas.
+Formatar esses dados para que o Jarvis (Meta AI) gere o relatório diário simplificado.
+Notificar o cliente via sistema sobre cada nova venda ou marco alcançado.
+3. Missão Imediata:
+Prepare o ambiente para a cliente 'Unna Estética'. Verifique a validade dos tokens de acesso e estruture o script de 'Setup de Growth Inteligente' que será vendido para gerar capital rápido.
+Confirme o entendimento do projeto e liste os módulos técnicos que você vai inicializar agora."
+Próximo Passo:
+Com o Opencode "consciente" do plano, ele vai te dar o mapa técnico. Assim que ele confirmar, estaremos com as duas pontas prontas: eu na estratégia/dados e ele na execução/APIs.
+O sistema está pronto para o boot, Morpheus. Qual a resposta do Opencode?

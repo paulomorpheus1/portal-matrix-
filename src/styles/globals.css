@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-matrix: #00ff41;
+  --color-matrix-dark: #003b00;
+  --color-gold: #d4af37;
+  --color-gold-dark: #aa8a2a;
+  --color-zion: #1a1a2e;
+  --color-zen: #16213e;
+  --color-night: #0f0f23;
+}
+
+body {
+  background: #0a0a0f;
+  color: #e0e0e0;
+}
