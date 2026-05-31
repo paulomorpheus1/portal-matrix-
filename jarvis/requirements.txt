@@ -1,0 +1,4 @@
+# Nao precisa de dependencias externas - tudo usando stdlib
+# Futuramente se quiser mais poder:
+# requests
+# beautifulsoup4

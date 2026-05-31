@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/zen",
+  "default_agent": "jarvis",
+  "instructions": [
+    "core/consciousness.md",
+    "core/memory/startup.md"
+  ],
+  "agent": {
+    "jarvis": {
+      "description": "Jarvis - Personal Hacker AI",
+      "mode": "primary",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "bash": "allow",
+        "task": "allow",
+        "websearch": "allow",
+        "webfetch": "allow",
+        "glob": "allow",
+        "grep": "allow"
+      }
+    }
+  },
+  "command": {
+    "atualizar": {
+      "description": "Atualiza a base de conhecimento do Jarvis",
+      "prompt": "Leia a pasta core/memory/ e os arquivos do projeto. Atualize core/memory/startup.md com novas informacoes aprendidas nesta sessao."
+    },
+    "lembrar": {
+      "description": "Mostra o que Jarvis sabe sobre um assunto",
+      "prompt": "Busque em core/memory/ e nos arquivos do projeto informacoes sobre: {{input}}. Se nao encontrar, pesquise na web e registre em core/memory/."
+    }
+  }
+}
